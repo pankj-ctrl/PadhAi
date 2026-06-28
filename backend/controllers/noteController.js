@@ -6,6 +6,108 @@ const openai = new OpenAI({
     apiKey: process.env.OPENROUTER_API_KEY,
 });
 
+// Get All Notes
+
+const getMyNotes = async (req, res) => {
+
+    try {
+
+        const notes = await Note.find({
+            user: req.user._id,
+        }).sort({
+            createdAt: -1,
+        });
+
+        res.status(200).json({
+            success: true,
+            data: notes,
+        });
+
+    } catch (error) {
+
+        res.status(500).json({
+            success: false,
+            message: error.message,
+        });
+
+    }
+
+};
+
+// Get Single Note
+
+const getSingleNote = async (req, res) => {
+
+    try {
+
+        const note = await Note.findOne({
+            _id: req.params.id,
+            user: req.user._id,
+        });
+
+        if (!note) {
+
+            return res.status(404).json({
+                success: false,
+                message: "Note not found",
+            });
+
+        }
+
+        res.status(200).json({
+            success: true,
+            data: note,
+        });
+
+    } catch (error) {
+
+        res.status(500).json({
+            success: false,
+            message: error.message,
+        });
+
+    }
+
+};
+
+// Delete Note
+
+const deleteNote = async (req, res) => {
+
+    try {
+
+        const note = await Note.findOneAndDelete({
+            _id: req.params.id,
+            user: req.user._id,
+        });
+
+        if (!note) {
+
+            return res.status(404).json({
+                success: false,
+                message: "Note not found",
+            });
+
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Note deleted successfully",
+        });
+
+    } catch (error) {
+
+        res.status(500).json({
+            success: false,
+            message: error.message,
+        });
+
+    }
+
+};
+
+
+
 const generateNotes = async (req, res) => {
     try {
         // Ab hum sirf topicName le rahe hain body se
@@ -21,12 +123,18 @@ const generateNotes = async (req, res) => {
 
         // Model name wahi OpenRouter wala (OpenAI free tier)
         const completion = await openai.chat.completions.create({
-            model: "openai/gpt-oss-120b:free", 
+            model: "openai/gpt-oss-120b:free",
             messages: [{ role: "user", content: prompt }],
             max_tokens: 2000
         });
 
-        const aiOutput = JSON.parse(completion.choices[0].message.content);
+
+        const content = completion.choices[0].message.content
+            .replace(/```json/g, "")
+            .replace(/```/g, "")
+            .trim();
+
+        const aiOutput = JSON.parse(content);
 
         // Database me save karna
         const newNote = new Note({
@@ -47,12 +155,64 @@ const generateNotes = async (req, res) => {
 
     } catch (error) {
         console.error("AI Generation Error:", error);
-        res.status(500).json({ 
-            success: false, 
-            message: "Server error ya AI format issue", 
-            error: error.message 
+        res.status(500).json({
+            success: false,
+            message: "Server error ya AI format issue",
+            error: error.message
         });
     }
 };
 
-module.exports = { generateNotes };
+const updateNote = async (req, res) => {
+
+    try {
+
+        const note = await Note.findOneAndUpdate(
+
+            {
+                _id: req.params.id,
+                user: req.user._id,
+            },
+
+            req.body,
+
+            {
+                new: true,
+            }
+
+        );
+
+        if (!note) {
+
+            return res.status(404).json({
+                success: false,
+                message: "Note not found",
+            });
+
+        }
+
+        res.status(200).json({
+
+            success: true,
+
+            data: note,
+
+        });
+
+    }
+
+    catch (error) {
+
+        res.status(500).json({
+
+            success: false,
+
+            message: error.message,
+
+        });
+
+    }
+
+};
+
+module.exports = { generateNotes, getMyNotes, getSingleNote, deleteNote,updateNote, };
