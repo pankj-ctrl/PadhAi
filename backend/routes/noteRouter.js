@@ -3,8 +3,8 @@ const express = require("express");
 
 const router = express.Router();
 
-const { protect } = require("../middleware/authMiddleware");
-const validate = require("../middleware/validate");
+const { protect } = require("../middlewares/authMiddleware.js");
+const validate = require("../middlewares/validate.js");
 
 const {
     generateNotes,
@@ -45,11 +45,13 @@ router.delete(
     protect,
     deleteNote
 );
+/*
 router.put(
     "/:id",
     protect,
     validate(generateNoteSchema),
     updateNote
 );
+*/
 module.exports = router;
 

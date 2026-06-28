@@ -15,6 +15,8 @@ import MyNotes from "./pages/MyNotes";
 import ViewNote from "./pages/ViewNote";
 import Flashcards from "./pages/Flashcards";
 import AIChat from "./pages/AIChat";
+import Pomodoro from "./pages/Pomodoro.jsx"
+import Profile from "./pages/Profile.jsx"
 
 function App() {
   return (
@@ -25,41 +27,59 @@ function App() {
 
         <Routes>
 
+          {/* Public */}
+
           <Route path="/" element={<Home />} />
+
           <Route path="/login" element={<Login />} />
+
           <Route path="/signup" element={<Signup />} />
 
-          {/* Protected Dashboard */}
-          <Route
-            element={
-              <ProtectedRoute>
-                <DashboardLayout />
-              </ProtectedRoute>
-            }
-          >
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route
-              path="/dashboard/generate"
-              element={<GenerateNotes />}
-            />
-          </Route>
-          <Route
-            path="/dashboard/notes"
-            element={<MyNotes />}
-          />
+          {/* Protected */}
 
-          <Route
-            path="/dashboard/notes/:id"
-            element={<ViewNote />}
-          />
-          <Route
-    path="/dashboard/flashcards/:id"
-    element={<Flashcards />}
-/>
-<Route
-    path="/dashboard/chat"
-    element={<AIChat />}
-/>
+          <Route element={<ProtectedRoute />}>
+
+            <Route element={<DashboardLayout />}>
+
+              <Route
+                path="/dashboard"
+                element={<Dashboard />}
+              />
+
+              <Route
+                path="/dashboard/generate"
+                element={<GenerateNotes />}
+              />
+
+              <Route
+                path="/dashboard/chat"
+                element={<AIChat />}
+              />
+
+              <Route
+                path="/dashboard/notes"
+                element={<MyNotes />}
+              />
+
+              <Route
+                path="/dashboard/notes/:id"
+                element={<ViewNote />}
+              />
+
+              <Route
+                path="/dashboard/pomodoro"
+                element={<Pomodoro />}
+              />
+
+              <Route
+                path="/dashboard/profile"
+                element={<Profile />}
+              />
+
+            </Route>
+
+          </Route>
+
         </Routes>
 
 

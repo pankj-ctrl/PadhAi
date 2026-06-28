@@ -2,9 +2,9 @@ const express = require("express");
 
 const router = express.Router();
 
-const { protect } = require("../middleware/authMiddleware");
+const { protect } = require("../middlewares/authMiddleware.js");
 
-const validate = require("../middleware/validate");
+const validate = require("../middlewares/validate.js");
 
 const { chatSchema } = require("../validators/chatValidator");
 

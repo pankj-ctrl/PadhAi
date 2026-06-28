@@ -2,13 +2,13 @@ const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 const connectDB = require('./config/db');
-const authRoutes = require('./routes/authRoutes');
+const authRoutes = require('./routes/authRoutes.js');
 
 // Routes Import
-const noteRoutes = require('./routes/noteRouter');
-const pdfRoutes = require("./routes/pdfRoutes");
-const chatRoutes = require("./routes/chatRoutes");
-const pomodoroRoutes = require("./routes/pomodoroRoutes");
+const noteRoutes = require('./routes/noteRouter.js');
+const pdfRoutes = require("./routes/pdfRoutes.js");
+const chatRoutes = require("./routes/chatRoutes.js");
+const pomodoroRoutes = require("./routes/pomodoroRoutes.js");
 
 
 
